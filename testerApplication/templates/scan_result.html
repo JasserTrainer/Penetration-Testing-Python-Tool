@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Security Results</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 20px;
+            padding: 20px;
+            background-color: #f8f8f8;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        td a {
+            display: inline-block;
+            padding: 5px 10px;
+            text-decoration: none;
+            background-color: #428bca;
+            color: #ffffff;
+            border-radius: 4px;
+        }
+
+        td a:hover {
+            background-color: #3071a9;
+        }
+    </style>
+</head>
+<body>
+    <h2>Security Results for {{ site }}</h2>
+    <h3>Total Alerts: {{ alerts.alerts|length }}</h3>
+    {% if alerts %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Alert</th>
+                    <th>Description</th>
+                    <th>Risk</th>
+                    <th>Name</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for alert in alerts.alerts %}
+                    <tr>
+                        <td>{{ alert.alert }}</td>
+                        <td>{{ alert.description }}</td>
+                        <td>{{ alert.risk }}</td>
+                        <td>{{ alert.name }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No alerts found.</p>
+    {% endif %}
+
+    <a href="http://127.0.0.1:8000/MyHistories/" class="text-center text-danger">Back To Home</a>
+</body>
+</html>
